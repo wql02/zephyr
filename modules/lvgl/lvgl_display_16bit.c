@@ -33,9 +33,15 @@ void lvgl_flush_cb_16bit(lv_display_t *display, const lv_area_t *area, uint8_t *
 	flush.y = area->y1;
 #endif
 	flush.display = display;
-	flush.desc.buf_size = w * 2U * h;
 	flush.desc.width = w;
+	/* pitch is in pixels, rounded so that pitch * 2 bytes is a multiple of
+	 * LV_DRAW_BUF_STRIDE_ALIGN (e.g. 64B for displays whose scanline stride
+	 * must be 64B aligned, such as Renesas RA GLCDC). buf_size must cover
+	 * the padded rows: pitch * bytes_per_pixel * height, otherwise the
+	 * display driver rejects the frame ("Input buffer too small").
+	 */
 	flush.desc.pitch = ROUND_UP(w * 2U, LV_DRAW_BUF_STRIDE_ALIGN) / 2U;
+	flush.desc.buf_size = flush.desc.pitch * 2U * h;
 	flush.desc.height = h;
 	flush.buf = (void *)px_map;
 

@@ -37,9 +37,32 @@
 #define RENESAS_RA_GLCDC_PIXEL_BYTE_SIZE(n)                                                        \
 	(DISPLAY_BITS_PER_PIXEL(RENESAS_RA_DISPLAY_GET_PIXEL_FORMAT(n)) >> 3)
 
-#define RENESAS_RA_DISPLAY_BUFFER_HSTRIDE_BYTE(n)                                                  \
-	(ROUND_UP_64BYTES(DISPLAY_HSIZE(n) * DISPLAY_BITS_PER_PIXEL(INPUT_FORMAT_PIXEL(n))) /      \
-	 DISPLAY_BITS_PER_PIXEL(INPUT_FORMAT_PIXEL(n)))
+// #define RENESAS_RA_DISPLAY_BUFFER_HSTRIDE_BYTE(n)                                                  \
+// 	(ROUND_UP_64BYTES(DISPLAY_HSIZE(n) * DISPLAY_BITS_PER_PIXEL(INPUT_FORMAT_PIXEL(n))) /      \
+// 	 DISPLAY_BITS_PER_PIXEL(INPUT_FORMAT_PIXEL(n)))
+
+/**
+ * @brief 计算hstride (水平步幅) 的宏
+ * 
+ * @note 当使用co5300 460*460时需要将上面宏替换成下面计算方式,否则无法做到64Bytes对齐,会显示错位
+ */
+
+/* 计算满足 64 字节对齐所需的“像素对齐因子”。
+ * 注意: 必须使用硬件实际格式的字节数 (RENESAS_RA_GLCDC_PIXEL_BYTE_SIZE,
+ * 即经 RENESAS_RA_DISPLAY_GET_PIXEL_FORMAT 映射后的格式), 而不是 DT 声明的
+ * INPUT_FORMAT_PIXEL。否则 RGB_888 (声明 3B/px) 会被映射为
+ * DISPLAY_IN_FORMAT_32BITS_RGB888 (硬件 4B/px) 扫描, 此处若按 3B 计算:
+ *   64/3=21 -> ROUND_UP(450,21)=462px -> 462*4=1848B/行 (非 64B 对齐)
+ * 而 LVGL 按 ARGB8888 stride=ROUND_UP(450*4,64)=1856B/行 写入,
+ * 每行错位 8B -> 显示撕裂。修复后: 64/4=16 -> 464px -> 1856B/行, 两侧一致。
+ */
+#define RENESAS_RA_HSTRIDE_PIXEL_ALIGN(n) \
+    (64U / RENESAS_RA_GLCDC_PIXEL_BYTE_SIZE(n))
+
+/* 核心修正：将屏幕宽度向上对齐到“像素对齐因子”的倍数，得到正确的 hstride (像素数) */
+#define RENESAS_RA_DISPLAY_BUFFER_HSTRIDE_BYTE(n) \
+    ROUND_UP(DISPLAY_HSIZE(n), RENESAS_RA_HSTRIDE_PIXEL_ALIGN(n))
+
 
 #define RENESAS_RA_GLCDC_HTIMING(n)                                                                \
 	{.total_cyc = DT_INST_PROP(n, width) +                                                     \

@@ -90,9 +90,17 @@ FOR_EACH(DISPLAY_NODE_CLASS_ASSERT, (), LV_DISPLAYS_IDX_LIST)
 	ROUND_UP(DISPLAY_WIDTH(n), 8))                                                             \
 	+ 8)
 #else
+/* Static VDB size must match LVGL's stride-aligned layout:
+ * lv_draw_buf_width_to_stride() computes stride = ROUND_UP(width * bpp_bytes,
+ * LV_DRAW_BUF_STRIDE_ALIGN), so the buffer needs stride * lines bytes.
+ * Using the compact (unpadded) size here causes out-of-bounds writes when
+ * LV_DRAW_BUF_STRIDE_ALIGN > 1 (e.g. 64B alignment required by RA GLCDC).
+ */
+#define BUFFER_LINES(n) ((CONFIG_LV_Z_VDB_SIZE * DISPLAY_WIDTH(n) * DISPLAY_HEIGHT(n)) / 100 / \
+			 DISPLAY_WIDTH(n))
 #define BUFFER_SIZE(n)                                                                             \
-	(BUFFER_BITS_PER_PIXEL *                                                                   \
-	 ((CONFIG_LV_Z_VDB_SIZE * DISPLAY_WIDTH(n) * DISPLAY_HEIGHT(n)) / 100) / 8)
+	(ROUND_UP(DISPLAY_WIDTH(n) * (BUFFER_BITS_PER_PIXEL / 8U), LV_DRAW_BUF_STRIDE_ALIGN) *       \
+	 BUFFER_LINES(n))
 #endif /* IS_MONOCHROME_DISPLAY */
 
 static uint32_t disp_buf_size[DT_ZEPHYR_DISPLAYS_COUNT] = {0};
