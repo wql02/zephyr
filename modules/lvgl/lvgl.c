@@ -90,17 +90,17 @@ FOR_EACH(DISPLAY_NODE_CLASS_ASSERT, (), LV_DISPLAYS_IDX_LIST)
 	ROUND_UP(DISPLAY_WIDTH(n), 8))                                                             \
 	+ 8)
 #else
-/* Static VDB size must match LVGL's stride-aligned layout:
- * lv_draw_buf_width_to_stride() computes stride = ROUND_UP(width * bpp_bytes,
- * LV_DRAW_BUF_STRIDE_ALIGN), so the buffer needs stride * lines bytes.
- * Using the compact (unpadded) size here causes out-of-bounds writes when
- * LV_DRAW_BUF_STRIDE_ALIGN > 1 (e.g. 64B alignment required by RA GLCDC).
+/* VDB 每行字节数必须与 lv_draw_buf_width_to_stride() 的公式一致:
+ *   ROUND_UP(width_bytes, LV_DRAW_BUF_STRIDE_ALIGN)
+ * 否则在 LV_DRAW_BUF_STRIDE_ALIGN > 1 (例如 64) 时, FULL/全屏渲染模式下
+ * LVGL 按对齐后的 stride 逐行写入, 会写出静态分配缓冲的末尾
+ * (如 450px RGB565: 紧凑 900B/行=540000B, 对齐 960B/行=576000B,
+ *  原公式少分配 36KB -> 越界破坏相邻内存 -> 黑屏/花屏)。
  */
-#define BUFFER_LINES(n) ((CONFIG_LV_Z_VDB_SIZE * DISPLAY_WIDTH(n) * DISPLAY_HEIGHT(n)) / 100 / \
-			 DISPLAY_WIDTH(n))
+#define BUFFER_BYTES_PER_LINE(n)                                                                  \
+	ROUND_UP(DISPLAY_WIDTH(n) * (BUFFER_BITS_PER_PIXEL / 8U), LV_DRAW_BUF_STRIDE_ALIGN)
 #define BUFFER_SIZE(n)                                                                             \
-	(ROUND_UP(DISPLAY_WIDTH(n) * (BUFFER_BITS_PER_PIXEL / 8U), LV_DRAW_BUF_STRIDE_ALIGN) *       \
-	 BUFFER_LINES(n))
+	(BUFFER_BYTES_PER_LINE(n) * ((CONFIG_LV_Z_VDB_SIZE * DISPLAY_HEIGHT(n)) / 100))
 #endif /* IS_MONOCHROME_DISPLAY */
 
 static uint32_t disp_buf_size[DT_ZEPHYR_DISPLAYS_COUNT] = {0};

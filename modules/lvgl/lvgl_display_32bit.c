@@ -34,10 +34,10 @@ void lvgl_flush_cb_32bit(lv_display_t *display, const lv_area_t *area, uint8_t *
 #endif
 	flush.display = display;
 	flush.desc.width = w;
-	/* buf_size must cover the stride-padded rows: pitch * 4 * height */
 	flush.desc.pitch = ROUND_UP(w * 4U, LV_DRAW_BUF_STRIDE_ALIGN) / 4U;
-	flush.desc.buf_size = flush.desc.pitch * 4U * h;
 	flush.desc.height = h;
+	/* buf_size 按对齐后的 pitch 计算, 满足驱动侧 pitch*bpp*height 校验 */
+	flush.desc.buf_size = flush.desc.pitch * 4U * h;
 	flush.buf = (void *)px_map;
 	lvgl_flush_display(&flush);
 }

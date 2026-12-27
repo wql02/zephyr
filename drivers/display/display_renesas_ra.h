@@ -63,7 +63,6 @@
 #define RENESAS_RA_DISPLAY_BUFFER_HSTRIDE_BYTE(n) \
     ROUND_UP(DISPLAY_HSIZE(n), RENESAS_RA_HSTRIDE_PIXEL_ALIGN(n))
 
-
 #define RENESAS_RA_GLCDC_HTIMING(n)                                                                \
 	{.total_cyc = DT_INST_PROP(n, width) +                                                     \
 		      DT_PROP(DT_INST_CHILD(n, display_timings), hback_porch) +                    \

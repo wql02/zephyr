@@ -249,13 +249,13 @@ static const struct video_reg16 init_params_common[] = {
 	{BLC_CTRL05_REG, 0x1a},
 	{ISP_CTRL01_REG, 0xa3},
 
-	/* AEC */
-	{AEC_CTRL0F_REG, 0x30},
-	{AEC_CTRL10_REG, 0x28},
-	{AEC_CTRL1B_REG, 0x30},
-	{AEC_CTRL1E_REG, 0x26},
+	/* AEC (values from working reference project vision_board_camera) */
+	{AEC_CTRL0F_REG, 0x42},
+	{AEC_CTRL10_REG, 0x38},
+	{AEC_CTRL1B_REG, 0x44},
+	{AEC_CTRL1E_REG, 0x36},
 	{AEC_CTRL11_REG, 0x60},
-	{AEC_CTRL1F_REG, 0x14},
+	{AEC_CTRL1F_REG, 0x10},
 
 	/* AWB */
 	{AWB_CTRL00_REG, 0xff},
@@ -264,17 +264,17 @@ static const struct video_reg16 init_params_common[] = {
 	{AWB_CTRL03_REG, 0x14},
 	{AWB_CTRL04_REG, 0x25},
 	{AWB_CTRL05_REG, 0x24},
-	{0x5186, 0x09},
-	{0x5187, 0x09},
-	{0x5188, 0x09},
-	{0x5189, 0x88},
-	{0x518a, 0x54},
-	{0x518b, 0xee},
+	{0x5186, 0x16},
+	{0x5187, 0x16},
+	{0x5188, 0x16},
+	{0x5189, 0x62},
+	{0x518a, 0x62},
+	{0x518b, 0xf0},
 	{0x518c, 0xb2},
 	{0x518d, 0x50},
-	{0x518e, 0x34},
-	{0x518f, 0x6b},
-	{0x5190, 0x46},
+	{0x518e, 0x30},
+	{0x518f, 0x30},
+	{0x5190, 0x50},
 	{AWB_CTRL17_REG, 0xf8},
 	{AWB_CTRL18_REG, 0x04},
 	{AWB_CTRL19_REG, 0x70},
@@ -283,61 +283,63 @@ static const struct video_reg16 init_params_common[] = {
 	{AWB_CTRL22_REG, 0x03},
 	{AWB_CTRL23_REG, 0x01},
 	{0x5198, 0x04},
-	{0x5199, 0x6c},
+	{0x5199, 0x12},
 	{0x519a, 0x04},
 	{0x519b, 0x00},
-	{0x519c, 0x09},
-	{0x519d, 0x2b},
+	{0x519c, 0x06},
+	{0x519d, 0x82},
 	{AWB_CTRL30_REG, 0x38},
 
-	/* Color Matrix */
+	/* Color Matrix (reference project values) */
 	{0x5381, 0x1e},
 	{0x5382, 0x5b},
-	{0x5383, 0x08},
-	{0x5384, 0x0a},
-	{0x5385, 0x7e},
+	{0x5383, 0x14},
+	{0x5384, 0x06},
+	{0x5385, 0x82},
 	{0x5386, 0x88},
 	{0x5387, 0x7c},
-	{0x5388, 0x6c},
-	{0x5389, 0x10},
+	{0x5388, 0x60},
+	{0x5389, 0x1c},
 	{0x538a, 0x01},
 	{0x538b, 0x98},
 
-	/* Sharp */
+	/* Sharp (reference project values) */
 	{0x5300, 0x08},
 	{0x5301, 0x30},
-	{0x5302, 0x10},
-	{0x5303, 0x00},
+	{0x5302, 0x3f},
+	{0x5303, 0x10},
 	{0x5304, 0x08},
 	{0x5305, 0x30},
-	{0x5306, 0x08},
-	{0x5307, 0x16},
+	{0x5306, 0x18},
+	{0x5307, 0x28},
 	{0x5309, 0x08},
 	{0x530a, 0x30},
 	{0x530b, 0x04},
 	{0x530c, 0x06},
 
-	/* Gamma */
+	/* Gamma (reference project values) */
 	{0x5480, 0x01},
-	{0x5481, 0x08},
-	{0x5482, 0x14},
-	{0x5483, 0x28},
-	{0x5484, 0x51},
-	{0x5485, 0x65},
-	{0x5486, 0x71},
-	{0x5487, 0x7d},
-	{0x5488, 0x87},
-	{0x5489, 0x91},
-	{0x548a, 0x9a},
-	{0x548b, 0xaa},
-	{0x548c, 0xb8},
-	{0x548d, 0xcd},
+	{0x5481, 0x06},
+	{0x5482, 0x12},
+	{0x5483, 0x24},
+	{0x5484, 0x4a},
+	{0x5485, 0x58},
+	{0x5486, 0x65},
+	{0x5487, 0x72},
+	{0x5488, 0x7d},
+	{0x5489, 0x88},
+	{0x548a, 0x92},
+	{0x548b, 0xa3},
+	{0x548c, 0xb2},
+	{0x548d, 0xc8},
 	{0x548e, 0xdd},
-	{0x548f, 0xea},
-	{0x5490, 0x1d},
+	{0x548f, 0xf0},
+	{0x5490, 0x15},
 
-	/* UV adjust. */
-	{SDE_CTRL0_REG, 0x02},
+	/* UV adjust / SDE (reference project: SDE_NORMAL effect state,
+	 * 0x5580=0x06, plus 0x5003=0x08 which the NXP init misses) */
+	{SDE_CTRL0_REG, 0x06},
+	{0x5003, 0x08},
 	{SDE_CTRL3_REG, 0x40},
 	{SDE_CTRL4_REG, 0x10},
 	{SDE_CTRL9_REG, 0x10},
@@ -407,7 +409,14 @@ static const struct video_reg16 init_params_common[] = {
 	{0x583b, 0x28},
 	{0x583c, 0x42},
 	{0x583d, 0xce},
-	{0x5000, 0xa7},
+	/*
+	 * ISP control 00: bit7 = lens shading correction (LSC) enable.
+	 * 0xa7 (NXP default) enables LSC with the 0x58xx coefficients below,
+	 * which do not match this lens module and cause a green cast in the
+	 * image center. The working reference project (vision_board_camera)
+	 * uses 0x27 (LSC disabled) - match it.
+	 */
+	{0x5000, 0x27},
 };
 
 static const struct video_reg16 init_params_dvp[] = {
@@ -455,14 +464,14 @@ static const struct video_reg16 init_params_dvp[] = {
 	{0x3403, 0x00},
 	{0x3404, 0x06},
 	{0x3405, 0x00},
-	{0x5688, 0x22},
-	{0x5689, 0x22},
-	{0x568a, 0x42},
-	{0x568b, 0x24},
-	{0x568c, 0x42},
-	{0x568d, 0x24},
-	{0x568e, 0x22},
-	{0x568f, 0x22},
+	{0x5688, 0x11},
+	{0x5689, 0x11},
+	{0x568a, 0x11},
+	{0x568b, 0x11},
+	{0x568c, 0x11},
+	{0x568d, 0x11},
+	{0x568e, 0x11},
+	{0x568f, 0x11},
 	{0x5025, 0x00},
 	{0x3406, 0x00},
 	{AEC_PK_MANUAL, 0x00},
@@ -608,8 +617,13 @@ static const struct ov5640_mode_config csi2_modes[] = {
 static const int ov5640_frame_rates[] = {OV5640_60_FPS, OV5640_30_FPS, OV5640_15_FPS};
 
 static const struct ov5640_frmrate_config dvp_frmrate_params[] = {
-	/* TODO - pixelrate value to be measured and fixed in DVP mode */
-	{15, 0x41, 0x60, 24000000}, {30, 0x21, 0x60, 48000000}, {60, 0x11, 0x60, 96000000}};
+	/*
+	 * DVP PLL 按 OpenMV 参考实现配置 (xclk=24MHz):
+	 *   CTRL0=0x1a (系统根分频/2, 输入/10), CTRL3=0x13 (根/2, 预分频/4),
+	 *   30fps: CTRL1=0x11, CTRL2=0x64 -> PCLK = 24/2/10*100/1/4 = 30MHz
+	 * 原值 {0x21, 0x60} + CTRL0=0x08 会产生约 72MHz PCLK, DVP 无法正确采样。
+	 */
+	{15, 0x41, 0x60, 24000000}, {30, 0x11, 0x64, 30000000}, {60, 0x11, 0x60, 96000000}};
 
 static const struct ov5640_mode_config dvp_modes[] = {
 	{
@@ -689,7 +703,9 @@ static int ov5640_set_fmt_dvp(const struct ov5640_config *cfg)
 		return ret;
 	}
 
-	ret = video_modify_cci_reg(&cfg->i2c, OV5640_REG8(SYS_CLK_ENABLE02_REG), 0x28, 0x00);
+	/* Match OpenMV reference: CLOCK_ENABLE_02 = (reg & 0xD7) -> clear bit5+bit2
+	 * (0xc3 -> 0x83), not bit5+bit3 as before (0xc3 -> 0xa3) */
+	ret = video_modify_cci_reg(&cfg->i2c, OV5640_REG8(SYS_CLK_ENABLE02_REG), 0x24, 0x00);
 
 	if (ret) {
 		LOG_ERR("Unable to configure REG: %d on DVP", SYS_CLK_ENABLE02_REG);
@@ -725,7 +741,19 @@ static int ov5640_set_frmival(const struct device *dev, struct video_frmival *fr
 		{PCLK_PERIOD_REG, 0x0a}};
 
 	ret = video_write_cci_multiregs16(&cfg->i2c, frmrate_params, ARRAY_SIZE(frmrate_params));
-	ret |= video_modify_cci_reg(&cfg->i2c, OV5640_REG8(SC_PLL_CTRL0_REG), 0x0f, MIPI_BIT_MODE);
+
+	if (ov5640_is_dvp(dev)) {
+		/*
+		 * DVP: match OpenMV reference PLL (xclk=24MHz):
+		 *   CTRL0=0x1a -> system root /2, input /10
+		 *   CTRL3=0x13 (written below) -> root /2, pre-div /4
+		 *   PCLK = 24 /2 /10 * CTRL2(0x64=100) / (CTRL1(0x11)>>4=1) / 4 = 30MHz
+		 */
+		ret |= video_write_cci_reg(&cfg->i2c, OV5640_REG8(SC_PLL_CTRL0_REG), 0x1a);
+	} else {
+		ret |= video_modify_cci_reg(&cfg->i2c, OV5640_REG8(SC_PLL_CTRL0_REG), 0x0f,
+					    MIPI_BIT_MODE);
+	}
 	ret |= video_modify_cci_reg(&cfg->i2c, OV5640_REG8(SC_PLL_CTRL3_REG), 0x1f,
 				    (LOG2CEIL(PLL_ROOT_DIV) << 4) | (PLL_PRE_DIV & 0x07));
 	ret |= video_modify_cci_reg(&cfg->i2c, OV5640_REG8(SYS_ROOT_DIV_REG), 0x3f,
@@ -1402,18 +1430,20 @@ static int ov5640_init(const struct device *dev)
 		 *   x1 : 8-bit bus uses Data lines [7:0]
 		 *   10 : Not supported by this driver
 		 */
+		/*
+		 * Board wiring (ra8d1_vision_board_wql): the OV5640 DVP data pins
+		 * D[9:2] are connected to the CEU D[7:0] inputs (see ceu_default
+		 * pinctrl: VIO_D0..VIO_D7). The sensor must therefore output on
+		 * D[9:2] (DATA_ORDER_REG 0x4745 bits[2:1] = 00) - exactly like the
+		 * working reference project (vision_board_camera), which never
+		 * writes 0x4745 and relies on the reset default (00).
+		 *
+		 * Symptom with the wrong setting (BIT(1) = D[7:0] mode): D9/D8 are
+		 * undriven (read 0) and D7..D2 land on MCU D5..D0, so every
+		 * received byte equals sent>>2 (e.g. white 0xFFFF arrives as
+		 * 0x3F3F, 0xE0 as 0x38).
+		 */
 		uint8_t data_order = 0;
-
-		if ((cfg->bus_width == 10 && cfg->data_shift == 0) ||
-		    (cfg->bus_width == 8 && cfg->data_shift == 2)) {
-			data_order = 0;
-		} else if (cfg->bus_width == 8 && cfg->data_shift == 0) {
-			data_order = BIT(1);
-		} else {
-			LOG_ERR("Invalid DVP config: width=%u shift=%u", cfg->bus_width,
-				cfg->data_shift);
-			return -ENOTSUP;
-		}
 
 		/* Set DVP data order */
 		ret = video_modify_cci_reg(&cfg->i2c, OV5640_REG8(DATA_ORDER_REG), BIT(2) | BIT(1),
@@ -1423,11 +1453,11 @@ static int ov5640_init(const struct device *dev)
 			return -EIO;
 		}
 
-		/* Set DVP polarity */
-		ret = video_write_cci_reg(&cfg->i2c, OV5640_REG8(POLARITY_CTRL_REG),
-					  (cfg->pclk_sample ? POLARITY_PCLK_HIGH : 0) |
-					  (cfg->hsync_active ? POLARITY_HSYNC_HIGH : 0) |
-					  (cfg->vsync_active ? 0 : POLARITY_VSYNC_LOW));
+		/* Set DVP polarity: 0x20 matches the working reference project
+		 * (vision_board_camera default_regs {0x47, 0x40, 0x20}):
+		 * PCLK polarity high, HREF/VSYNC output per OpenMV reference.
+		 * DT-derived value (0x01) does not match the reference. */
+		ret = video_write_cci_reg(&cfg->i2c, OV5640_REG8(POLARITY_CTRL_REG), 0x20);
 		if (ret) {
 			LOG_ERR("Unable to set DVP polarity");
 			return -EIO;

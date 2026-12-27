@@ -120,8 +120,15 @@ static int esp_hosted_mcu_spi_init(const struct device *dev)
 	 * coupling from the adjacent clock and data lines to raise edges the
 	 * coprocessor never drove.
 	 */
-	if (gpio_pin_configure_dt(&spi->handshake_gpio, GPIO_INPUT | GPIO_PULL_DOWN) ||
-	    gpio_pin_configure_dt(&spi->dataready_gpio, GPIO_INPUT | GPIO_PULL_DOWN)) {
+	/*
+	 * NOTE: GPIO_PULL_DOWN is not supported by all GPIO controllers (e.g. the
+	 * Renesas RA ioport driver returns -ENOTSUP, its PFS only has pull-up).
+	 * Use a plain input here; add an external pull-down on the handshake and
+	 * data-ready lines if they can float while the coprocessor is in reset.
+	 */
+	if (gpio_pin_configure_dt(&spi->handshake_gpio, GPIO_INPUT) ||
+	    gpio_pin_configure_dt(&spi->dataready_gpio, GPIO_INPUT)) {
+		LOG_ERR("handshake/dataready GPIO configure failed");
 		return -EIO;
 	}
 

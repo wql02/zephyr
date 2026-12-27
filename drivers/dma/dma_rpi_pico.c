@@ -51,6 +51,19 @@ struct dma_rpi_pico_data {
 	struct dma_rpi_pico_channel *channels;
 };
 
+void dma_rpi_pico_channel_set_bswap(const struct device *dev, uint32_t channel, bool bswap)
+{
+	const struct dma_rpi_pico_config *cfg = dev->config;
+	struct dma_rpi_pico_data *data = dev->data;
+
+	if (channel >= cfg->channels) {
+		LOG_ERR("channel must be < %" PRIu32 " (%" PRIu32 ")", cfg->channels, channel);
+		return;
+	}
+
+	channel_config_set_bswap(&data->channels[channel].config, bswap);
+}
+
 /*
  * Register access functions
  */
