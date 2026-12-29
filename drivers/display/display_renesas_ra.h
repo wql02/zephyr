@@ -37,9 +37,7 @@
 #define RENESAS_RA_GLCDC_PIXEL_BYTE_SIZE(n)                                                        \
 	(DISPLAY_BITS_PER_PIXEL(RENESAS_RA_DISPLAY_GET_PIXEL_FORMAT(n)) >> 3)
 
-// #define RENESAS_RA_DISPLAY_BUFFER_HSTRIDE_BYTE(n)                                                  \
-// 	(ROUND_UP_64BYTES(DISPLAY_HSIZE(n) * DISPLAY_BITS_PER_PIXEL(INPUT_FORMAT_PIXEL(n))) /      \
-// 	 DISPLAY_BITS_PER_PIXEL(INPUT_FORMAT_PIXEL(n)))
+
 
 /**
  * @brief 计算hstride (水平步幅) 的宏
